@@ -5,15 +5,17 @@ export function ReviewPanel({ model, placement }: { model: ReturnType<typeof use
   const { analysis, draftIsStale, copy, styleCopy, verdictTone, verdictLabel, analysisHighlightReasons, localizedMeaning, locale, mobileReviewRef, workingText } = model
   return (
     <aside className={`insight-column ${placement}-review`} ref={placement === 'mobile' ? mobileReviewRef : undefined}>
-          <section className="panel insights-panel">
-            <div className="section-head">
-              <span className="step-number">02</span>
-              <div className="section-heading"><span className="section-title">{copy.workspace.review}</span><span className="section-subtitle">{copy.workspace.reviewHint}</span></div>
-            </div>
+      <section className="insights-panel">
+        <div className="section-heading review-heading">
+          <h2 className="section-title">{copy.workspace.review}</h2>
+          <p className="section-subtitle">{copy.workspace.reviewHint}</p>
+        </div>
         <section className="analysis-card" aria-live="polite">
-          <div className="analysis-topline">
-            <span className={`verdict-pill ${verdictTone}`}>{verdictLabel}</span>
-          </div>
+          {analysis ? (
+            <div className="analysis-topline">
+              <span className={`verdict-pill ${verdictTone}`}>{verdictLabel}</span>
+            </div>
+          ) : null}
           <p className="analysis-meta">
             {analysis && !draftIsStale
             ? `${copy.analysis.likelyIntent}: ${analysis.inferredGoal} · ${copy.analysis.tone}: ${analysis.recommendedTone}`
@@ -60,8 +62,7 @@ export function ReviewPanel({ model, placement }: { model: ReturnType<typeof use
           </section>
         ) : null}
 
-          </section>
-        </aside>
-  
+      </section>
+    </aside>
   )
 }

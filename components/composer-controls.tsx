@@ -332,12 +332,10 @@ export function AudienceDropdown({
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
+        title={current.helper}
         onClick={() => setOpen((previous) => !previous)}
       >
-        <span className="audience-button-copy">
-          <span className="audience-button-label">{current.label}</span>
-          <span className="audience-button-helper">{current.helper}</span>
-        </span>
+        <span className="audience-button-label">{current.label}</span>
         <ChevronDownIcon />
       </button>
 

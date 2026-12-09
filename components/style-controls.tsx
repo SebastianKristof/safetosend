@@ -1,15 +1,18 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import type { Locale, StylePreferences } from '@/lib/assistant-contracts'
 import { getStyleCopy } from '@/lib/style-copy'
 
-export function StyleControls({ value, onChange, locale }: {
+export function StyleControls({ value, onChange, locale, children }: {
   value: StylePreferences
   onChange: (value: StylePreferences) => void
   locale: Locale
+  children: ReactNode
 }) {
   const copy = getStyleCopy(locale)
   return <div className="style-controls">
+    {children}
     <label className="field">
       <span>{copy.formality}</span>
       <select className="control" value={value.formality} onChange={event =>
@@ -18,10 +21,10 @@ export function StyleControls({ value, onChange, locale }: {
           <option key={option} value={option}>{copy[option]}</option>)}
       </select>
     </label>
-    <label className="tone-toggle">
+    <label className="tone-toggle" title={copy.toneHint}>
       <input type="checkbox" checked={value.preserveTone} onChange={event =>
         onChange({ ...value, preserveTone: event.target.checked })} />
-      <span><strong>{copy.keepTone}</strong><small>{copy.toneHint}</small></span>
+      <span>{copy.keepTone}</span>
     </label>
     <details className="style-context">
       <summary>{copy.more}</summary>
